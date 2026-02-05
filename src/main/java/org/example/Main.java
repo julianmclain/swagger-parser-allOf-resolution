@@ -4,6 +4,7 @@ import io.swagger.v3.oas.models.media.Schema;
 import io.swagger.v3.parser.OpenAPIV3Parser;
 import io.swagger.v3.parser.core.models.ParseOptions;
 import io.swagger.v3.parser.core.models.SwaggerParseResult;
+import io.swagger.v3.core.util.Json;
 
 public class Main {
     public static void main(String[] args) {
@@ -43,12 +44,6 @@ public class Main {
         SwaggerParseResult result = new OpenAPIV3Parser().readContents(spec, null, options);
         Schema<?> contact = result.getOpenAPI().getComponents().getSchemas().get("Contact");
 
-        for (Schema<?> entry : contact.getAllOf()) {
-            // the first allOf entry still has $ref: #/components/schemas/SObject with properties: null even though
-            // resolveFully(true) was set.
-            System.out.println("$ref: " + entry.get$ref());
-            System.out.println("properties: " + (entry.getProperties() != null ? entry.getProperties().keySet() : "null"));
-            System.out.println();
-        }
+        System.out.println(Json.pretty(contact.getAllOf()));
     }
 }
