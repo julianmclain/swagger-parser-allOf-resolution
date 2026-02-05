@@ -62,7 +62,21 @@ public class Main {
 
 Expected:
 ```json
-
+[ {
+  "type" : "object",
+  "properties" : {
+    "attributes" : {
+      "type" : "object"
+    }
+  }
+}, {
+  "type" : "object",
+  "properties" : {
+    "FirstName" : {
+      "type" : "string"
+    }
+  }
+} ]
 ```
 
 Actual:
